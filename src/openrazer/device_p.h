@@ -23,10 +23,18 @@ public:
     QDBusInterface *ifaceDpi = nullptr;
     QDBusInterface *ifacePower = nullptr;
     QDBusInterface *ifaceLightingChroma = nullptr;
+    QDBusInterface *ifaceAudioMicrophone = nullptr;
+    QDBusInterface *ifaceAudioHeadphone = nullptr;
+    QDBusInterface *ifaceAudioEqualizer = nullptr;
+    QDBusInterface *ifaceAudioEffects = nullptr;
     QDBusInterface *deviceMiscIface();
     QDBusInterface *deviceDpiIface();
     QDBusInterface *devicePowerIface();
     QDBusInterface *deviceLightingChromaIface();
+    QDBusInterface *deviceAudioMicrophoneIface();
+    QDBusInterface *deviceAudioHeadphoneIface();
+    QDBusInterface *deviceAudioEqualizerIface();
+    QDBusInterface *deviceAudioEffectsIface();
 
     QDBusObjectPath mObjectPath;
 

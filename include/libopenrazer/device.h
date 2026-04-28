@@ -205,6 +205,88 @@ public:
      * \sa defineCustomFrame()
      */
     virtual ::openrazer::MatrixDimensions getMatrixDimensions() = 0;
+
+    // ---- Headset / audio device methods ----
+    //
+    // Exposed by openrazer's headset device classes (e.g. Razer Kraken Tournament
+    // Edition, BlackShark V3). Devices that don't implement an interface return
+    // false for hasFeature("audio_*") — clients should check before calling.
+
+    /*!
+     * Microphone gain (0.0 - 100.0).
+     *
+     * Feature: \c "audio_microphone"
+     * \sa setMicVolume()
+     */
+    virtual double getMicVolume() = 0;
+
+    /*!
+     * Sets the microphone gain (0.0 - 100.0).
+     *
+     * \sa getMicVolume()
+     */
+    virtual void setMicVolume(double volume) = 0;
+
+    /*!
+     * Wireless power-save timeout in minutes (0 = disabled).
+     *
+     * Feature: \c "audio_wireless_power_save"
+     * \sa setWirelessPowerSave()
+     */
+    virtual int getWirelessPowerSave() = 0;
+
+    /*!
+     * Sets the wireless power-save timeout in minutes.
+     *
+     * \sa getWirelessPowerSave()
+     */
+    virtual void setWirelessPowerSave(int minutes) = 0;
+
+    /*!
+     * Whether ultra-low-latency mode is enabled.
+     *
+     * Feature: \c "audio_ultra_low_latency"
+     * \sa setUltraLowLatency()
+     */
+    virtual bool getUltraLowLatency() = 0;
+
+    /*!
+     * Enables or disables ultra-low-latency mode.
+     *
+     * \sa getUltraLowLatency()
+     */
+    virtual void setUltraLowLatency(bool enabled) = 0;
+
+    /*!
+     * Returns the current 10-band headphone EQ gains (sign-magnitude dB).
+     *
+     * Feature: \c "audio_headphone_eq"
+     * \sa setHeadphoneEq()
+     */
+    virtual QVector<int> getHeadphoneEq() = 0;
+
+    /*!
+     * Sets the 10-band headphone EQ. \a bands must contain exactly 10 entries
+     * with values in the device's supported range (typically -6..+6 dB).
+     *
+     * \sa getHeadphoneEq()
+     */
+    virtual void setHeadphoneEq(QVector<int> bands) = 0;
+
+    /*!
+     * Whether THX Spatial Audio is enabled.
+     *
+     * Feature: \c "audio_thx_spatial"
+     * \sa setThxSpatialAudio()
+     */
+    virtual bool getThxSpatialAudio() = 0;
+
+    /*!
+     * Enables or disables THX Spatial Audio.
+     *
+     * \sa getThxSpatialAudio()
+     */
+    virtual void setThxSpatialAudio(bool enabled) = 0;
 };
 
 namespace openrazer {
@@ -247,6 +329,16 @@ public:
     void displayCustomFrame() override;
     void defineCustomFrame(uchar row, uchar startColumn, uchar endColumn, QVector<::openrazer::RGB> colorData) override;
     ::openrazer::MatrixDimensions getMatrixDimensions() override;
+    double getMicVolume() override;
+    void setMicVolume(double volume) override;
+    int getWirelessPowerSave() override;
+    void setWirelessPowerSave(int minutes) override;
+    bool getUltraLowLatency() override;
+    void setUltraLowLatency(bool enabled) override;
+    QVector<int> getHeadphoneEq() override;
+    void setHeadphoneEq(QVector<int> bands) override;
+    bool getThxSpatialAudio() override;
+    void setThxSpatialAudio(bool enabled) override;
 
 private:
     DevicePrivate *d;
@@ -297,6 +389,16 @@ public:
     void displayCustomFrame() override;
     void defineCustomFrame(uchar row, uchar startColumn, uchar endColumn, QVector<::openrazer::RGB> colorData) override;
     ::openrazer::MatrixDimensions getMatrixDimensions() override;
+    double getMicVolume() override;
+    void setMicVolume(double volume) override;
+    int getWirelessPowerSave() override;
+    void setWirelessPowerSave(int minutes) override;
+    bool getUltraLowLatency() override;
+    void setUltraLowLatency(bool enabled) override;
+    QVector<int> getHeadphoneEq() override;
+    void setHeadphoneEq(QVector<int> bands) override;
+    bool getThxSpatialAudio() override;
+    void setThxSpatialAudio(bool enabled) override;
 
 private:
     DevicePrivate *d;

@@ -211,6 +211,73 @@ void Device::defineCustomFrame(uchar row, uchar startColumn, uchar endColumn, QV
     return handleDBusVariant<::openrazer::MatrixDimensions>(reply, d->deviceIface()->lastError(), Q_FUNC_INFO);
 }
 
+// ---- Headset / audio device methods ----
+//
+// The razer_test backend doesn't model headset features. These stubs raise an
+// exception so callers see a clear error if they attempt them without first
+// checking hasFeature() — which will always return false in this backend.
+
+static inline void notImplementedAudio(const char *func)
+{
+    throw DBusException("Not implemented in razer_test backend",
+                        QString::fromLatin1(func) + " is not available in the razer_test backend; check hasFeature() first.");
+}
+
+double Device::getMicVolume()
+{
+    notImplementedAudio(Q_FUNC_INFO);
+    return 0.0;
+}
+
+void Device::setMicVolume(double)
+{
+    notImplementedAudio(Q_FUNC_INFO);
+}
+
+int Device::getWirelessPowerSave()
+{
+    notImplementedAudio(Q_FUNC_INFO);
+    return 0;
+}
+
+void Device::setWirelessPowerSave(int)
+{
+    notImplementedAudio(Q_FUNC_INFO);
+}
+
+bool Device::getUltraLowLatency()
+{
+    notImplementedAudio(Q_FUNC_INFO);
+    return false;
+}
+
+void Device::setUltraLowLatency(bool)
+{
+    notImplementedAudio(Q_FUNC_INFO);
+}
+
+QVector<int> Device::getHeadphoneEq()
+{
+    notImplementedAudio(Q_FUNC_INFO);
+    return {};
+}
+
+void Device::setHeadphoneEq(QVector<int>)
+{
+    notImplementedAudio(Q_FUNC_INFO);
+}
+
+bool Device::getThxSpatialAudio()
+{
+    notImplementedAudio(Q_FUNC_INFO);
+    return false;
+}
+
+void Device::setThxSpatialAudio(bool)
+{
+    notImplementedAudio(Q_FUNC_INFO);
+}
+
 QDBusInterface *DevicePrivate::deviceIface()
 {
     if (iface == nullptr) {

@@ -91,6 +91,16 @@ void DevicePrivate::setupCapabilities()
         supportedFeatures.append("low_battery_threshold");
     if (hasCapabilityInternal("razer.device.power", "getIdleTime"))
         supportedFeatures.append("idle_time");
+    if (hasCapabilityInternal("razer.device.audio.microphone", "setVolume"))
+        supportedFeatures.append("audio_microphone");
+    if (hasCapabilityInternal("razer.device.audio.headphone", "setWirelessPowerSave"))
+        supportedFeatures.append("audio_wireless_power_save");
+    if (hasCapabilityInternal("razer.device.audio.headphone", "setUltraLowLatency"))
+        supportedFeatures.append("audio_ultra_low_latency");
+    if (hasCapabilityInternal("razer.device.audio.equalizer", "setHeadphoneEQ"))
+        supportedFeatures.append("audio_headphone_eq");
+    if (hasCapabilityInternal("razer.device.audio.effects", "setThxSpatialAudio"))
+        supportedFeatures.append("audio_thx_spatial");
 
     // razer.device.lighting.chroma more than only the normal fx, so check for methods directly
     if (hasCapabilityInternal("razer.device.lighting.chroma", "setNone")
@@ -355,6 +365,66 @@ void Device::defineCustomFrame(uchar row, uchar startColumn, uchar endColumn, QV
     return { static_cast<uchar>(dims[0]), static_cast<uchar>(dims[1]) };
 }
 
+double Device::getMicVolume()
+{
+    QDBusReply<double> reply = d->deviceAudioMicrophoneIface()->call("getVolume");
+    return handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+void Device::setMicVolume(double volume)
+{
+    QDBusReply<void> reply = d->deviceAudioMicrophoneIface()->call("setVolume", QVariant::fromValue(volume));
+    handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+int Device::getWirelessPowerSave()
+{
+    QDBusReply<int> reply = d->deviceAudioHeadphoneIface()->call("getWirelessPowerSave");
+    return handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+void Device::setWirelessPowerSave(int minutes)
+{
+    QDBusReply<void> reply = d->deviceAudioHeadphoneIface()->call("setWirelessPowerSave", QVariant::fromValue(minutes));
+    handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+bool Device::getUltraLowLatency()
+{
+    QDBusReply<bool> reply = d->deviceAudioHeadphoneIface()->call("getUltraLowLatency");
+    return handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+void Device::setUltraLowLatency(bool enabled)
+{
+    QDBusReply<void> reply = d->deviceAudioHeadphoneIface()->call("setUltraLowLatency", QVariant::fromValue(enabled));
+    handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+QVector<int> Device::getHeadphoneEq()
+{
+    QDBusReply<QVector<int>> reply = d->deviceAudioEqualizerIface()->call("getHeadphoneEQ");
+    return handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+void Device::setHeadphoneEq(QVector<int> bands)
+{
+    QDBusReply<void> reply = d->deviceAudioEqualizerIface()->call("setHeadphoneEQ", QVariant::fromValue(bands));
+    handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+bool Device::getThxSpatialAudio()
+{
+    QDBusReply<bool> reply = d->deviceAudioEffectsIface()->call("getThxSpatialAudio");
+    return handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+void Device::setThxSpatialAudio(bool enabled)
+{
+    QDBusReply<void> reply = d->deviceAudioEffectsIface()->call("setThxSpatialAudio", QVariant::fromValue(enabled));
+    handleDBusReply(reply, Q_FUNC_INFO);
+}
+
 QDBusInterface *DevicePrivate::deviceMiscIface()
 {
     if (ifaceMisc == nullptr) {
@@ -405,6 +475,54 @@ QDBusInterface *DevicePrivate::deviceLightingChromaIface()
                 qPrintable(OPENRAZER_DBUS_BUS.lastError().message()));
     }
     return ifaceLightingChroma;
+}
+
+QDBusInterface *DevicePrivate::deviceAudioMicrophoneIface()
+{
+    if (ifaceAudioMicrophone == nullptr) {
+        ifaceAudioMicrophone = new QDBusInterface(OPENRAZER_SERVICE_NAME, mObjectPath.path(), "razer.device.audio.microphone",
+                                                  OPENRAZER_DBUS_BUS, mParent);
+    }
+    if (!ifaceAudioMicrophone->isValid()) {
+        fprintf(stderr, "%s\n", qPrintable(OPENRAZER_DBUS_BUS.lastError().message()));
+    }
+    return ifaceAudioMicrophone;
+}
+
+QDBusInterface *DevicePrivate::deviceAudioHeadphoneIface()
+{
+    if (ifaceAudioHeadphone == nullptr) {
+        ifaceAudioHeadphone = new QDBusInterface(OPENRAZER_SERVICE_NAME, mObjectPath.path(), "razer.device.audio.headphone",
+                                                 OPENRAZER_DBUS_BUS, mParent);
+    }
+    if (!ifaceAudioHeadphone->isValid()) {
+        fprintf(stderr, "%s\n", qPrintable(OPENRAZER_DBUS_BUS.lastError().message()));
+    }
+    return ifaceAudioHeadphone;
+}
+
+QDBusInterface *DevicePrivate::deviceAudioEqualizerIface()
+{
+    if (ifaceAudioEqualizer == nullptr) {
+        ifaceAudioEqualizer = new QDBusInterface(OPENRAZER_SERVICE_NAME, mObjectPath.path(), "razer.device.audio.equalizer",
+                                                 OPENRAZER_DBUS_BUS, mParent);
+    }
+    if (!ifaceAudioEqualizer->isValid()) {
+        fprintf(stderr, "%s\n", qPrintable(OPENRAZER_DBUS_BUS.lastError().message()));
+    }
+    return ifaceAudioEqualizer;
+}
+
+QDBusInterface *DevicePrivate::deviceAudioEffectsIface()
+{
+    if (ifaceAudioEffects == nullptr) {
+        ifaceAudioEffects = new QDBusInterface(OPENRAZER_SERVICE_NAME, mObjectPath.path(), "razer.device.audio.effects",
+                                               OPENRAZER_DBUS_BUS, mParent);
+    }
+    if (!ifaceAudioEffects->isValid()) {
+        fprintf(stderr, "%s\n", qPrintable(OPENRAZER_DBUS_BUS.lastError().message()));
+    }
+    return ifaceAudioEffects;
 }
 
 }
