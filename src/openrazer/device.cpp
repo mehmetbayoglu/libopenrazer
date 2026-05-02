@@ -101,6 +101,22 @@ void DevicePrivate::setupCapabilities()
         supportedFeatures.append("audio_headphone_eq");
     if (hasCapabilityInternal("razer.device.audio.effects", "setThxSpatialAudio"))
         supportedFeatures.append("audio_thx_spatial");
+    if (hasCapabilityInternal("razer.device.audio.headphone", "setSidetone"))
+        supportedFeatures.append("audio_sidetone");
+    if (hasCapabilityInternal("razer.device.audio.equalizer", "setMicEQ"))
+        supportedFeatures.append("audio_mic_eq");
+    if (hasCapabilityInternal("razer.device.audio.equalizer", "setMicEQPreset"))
+        supportedFeatures.append("audio_mic_eq_preset");
+    if (hasCapabilityInternal("razer.device.audio.headphone", "setAudioFunctionButton"))
+        supportedFeatures.append("audio_function_button");
+    if (hasCapabilityInternal("razer.device.audio.headphone", "setGameChatBalance"))
+        supportedFeatures.append("audio_game_chat_balance");
+    if (hasCapabilityInternal("razer.device.audio.headphone", "setInCallAudioMix"))
+        supportedFeatures.append("audio_in_call_audio_mix");
+    if (hasCapabilityInternal("razer.device.audio.headphone", "setAudioPrompts"))
+        supportedFeatures.append("audio_prompts");
+    if (hasCapabilityInternal("razer.device.audio.effects", "setAnc"))
+        supportedFeatures.append("audio_anc");
 
     // razer.device.lighting.chroma more than only the normal fx, so check for methods directly
     if (hasCapabilityInternal("razer.device.lighting.chroma", "setNone")
@@ -422,6 +438,109 @@ bool Device::getThxSpatialAudio()
 void Device::setThxSpatialAudio(bool enabled)
 {
     QDBusReply<void> reply = d->deviceAudioEffectsIface()->call("setThxSpatialAudio", QVariant::fromValue(enabled));
+    handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+int Device::getSidetone()
+{
+    QDBusReply<int> reply = d->deviceAudioHeadphoneIface()->call("getSidetone");
+    return handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+void Device::setSidetone(int level)
+{
+    QDBusReply<void> reply = d->deviceAudioHeadphoneIface()->call("setSidetone", QVariant::fromValue(level));
+    handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+QVector<int> Device::getMicEq()
+{
+    QDBusReply<QVector<int>> reply = d->deviceAudioEqualizerIface()->call("getMicEQ");
+    return handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+void Device::setMicEq(QVector<int> bands)
+{
+    QDBusReply<void> reply = d->deviceAudioEqualizerIface()->call("setMicEQ", QVariant::fromValue(bands));
+    handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+int Device::getMicEqPreset()
+{
+    QDBusReply<int> reply = d->deviceAudioEqualizerIface()->call("getMicEQPreset");
+    return handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+void Device::setMicEqPreset(int preset)
+{
+    QDBusReply<void> reply = d->deviceAudioEqualizerIface()->call("setMicEQPreset", QVariant::fromValue(preset));
+    handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+int Device::getAudioFunctionButton()
+{
+    QDBusReply<int> reply = d->deviceAudioHeadphoneIface()->call("getAudioFunctionButton");
+    return handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+void Device::setAudioFunctionButton(int mode)
+{
+    QDBusReply<void> reply = d->deviceAudioHeadphoneIface()->call("setAudioFunctionButton", QVariant::fromValue(mode));
+    handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+int Device::getGameChatBalance()
+{
+    QDBusReply<int> reply = d->deviceAudioHeadphoneIface()->call("getGameChatBalance");
+    return handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+void Device::setGameChatBalance(int balance)
+{
+    QDBusReply<void> reply = d->deviceAudioHeadphoneIface()->call("setGameChatBalance", QVariant::fromValue(balance));
+    handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+int Device::getInCallAudioMix()
+{
+    QDBusReply<int> reply = d->deviceAudioHeadphoneIface()->call("getInCallAudioMix");
+    return handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+void Device::setInCallAudioMix(int mode)
+{
+    QDBusReply<void> reply = d->deviceAudioHeadphoneIface()->call("setInCallAudioMix", QVariant::fromValue(mode));
+    handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+bool Device::getAudioPrompts()
+{
+    QDBusReply<bool> reply = d->deviceAudioHeadphoneIface()->call("getAudioPrompts");
+    return handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+void Device::setAudioPrompts(bool enabled)
+{
+    QDBusReply<void> reply = d->deviceAudioHeadphoneIface()->call("setAudioPrompts", QVariant::fromValue(enabled));
+    handleDBusReply(reply, Q_FUNC_INFO);
+}
+
+QPair<int, int> Device::getAnc()
+{
+    QDBusMessage reply = d->deviceAudioEffectsIface()->call("getAnc");
+    if (reply.type() == QDBusMessage::ErrorMessage) {
+        throw libopenrazer::DBusException(reply.errorName(), reply.errorMessage());
+    }
+    auto args = reply.arguments();
+    int mode = args.size() > 0 ? args.at(0).toInt() : 0;
+    int level = args.size() > 1 ? args.at(1).toInt() : 1;
+    return { mode, level };
+}
+
+void Device::setAnc(int mode, int level)
+{
+    QDBusReply<void> reply = d->deviceAudioEffectsIface()->call("setAnc",
+            QVariant::fromValue(mode), QVariant::fromValue(level));
     handleDBusReply(reply, Q_FUNC_INFO);
 }
 

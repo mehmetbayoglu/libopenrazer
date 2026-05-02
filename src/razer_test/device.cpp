@@ -278,6 +278,23 @@ void Device::setThxSpatialAudio(bool)
     notImplementedAudio(Q_FUNC_INFO);
 }
 
+int Device::getSidetone() { notImplementedAudio(Q_FUNC_INFO); return 0; }
+void Device::setSidetone(int) { notImplementedAudio(Q_FUNC_INFO); }
+QVector<int> Device::getMicEq() { notImplementedAudio(Q_FUNC_INFO); return {}; }
+void Device::setMicEq(QVector<int>) { notImplementedAudio(Q_FUNC_INFO); }
+int Device::getMicEqPreset() { notImplementedAudio(Q_FUNC_INFO); return 0; }
+void Device::setMicEqPreset(int) { notImplementedAudio(Q_FUNC_INFO); }
+int Device::getAudioFunctionButton() { notImplementedAudio(Q_FUNC_INFO); return 1; }
+void Device::setAudioFunctionButton(int) { notImplementedAudio(Q_FUNC_INFO); }
+int Device::getGameChatBalance() { notImplementedAudio(Q_FUNC_INFO); return 10; }
+void Device::setGameChatBalance(int) { notImplementedAudio(Q_FUNC_INFO); }
+int Device::getInCallAudioMix() { notImplementedAudio(Q_FUNC_INFO); return 0; }
+void Device::setInCallAudioMix(int) { notImplementedAudio(Q_FUNC_INFO); }
+bool Device::getAudioPrompts() { notImplementedAudio(Q_FUNC_INFO); return true; }
+void Device::setAudioPrompts(bool) { notImplementedAudio(Q_FUNC_INFO); }
+QPair<int, int> Device::getAnc() { notImplementedAudio(Q_FUNC_INFO); return { 0, 1 }; }
+void Device::setAnc(int, int) { notImplementedAudio(Q_FUNC_INFO); }
+
 QDBusInterface *DevicePrivate::deviceIface()
 {
     if (iface == nullptr) {

@@ -287,6 +287,52 @@ public:
      * \sa getThxSpatialAudio()
      */
     virtual void setThxSpatialAudio(bool enabled) = 0;
+
+    /*! Sidetone level 0..15. Feature: \c "audio_sidetone" */
+    virtual int getSidetone() = 0;
+    /*! Sets the sidetone level (0..15). */
+    virtual void setSidetone(int level) = 0;
+
+    /*! 10-band mic EQ gains (sign-magnitude dB). Feature: \c "audio_mic_eq" */
+    virtual QVector<int> getMicEq() = 0;
+    /*! Sets the 10-band mic EQ. Values clamped to -6..+6. */
+    virtual void setMicEq(QVector<int> bands) = 0;
+
+    /*! Mic EQ preset index (0=Default, 1=Esports, 2=Broadcast, 3=MicBoost).
+     *  Feature: \c "audio_mic_eq_preset" */
+    virtual int getMicEqPreset() = 0;
+    /*! Sets the mic EQ preset (0..3). */
+    virtual void setMicEqPreset(int preset) = 0;
+
+    /*! Audio FN button mode (1=sidetone save, 2=footsteps scaling).
+     *  Feature: \c "audio_function_button" */
+    virtual int getAudioFunctionButton() = 0;
+    /*! Sets the FN button mode (1 or 2). */
+    virtual void setAudioFunctionButton(int mode) = 0;
+
+    /*! Game/chat balance: 0=full game, 10=center, 20=full chat.
+     *  Feature: \c "audio_game_chat_balance" */
+    virtual int getGameChatBalance() = 0;
+    /*! Sets the game/chat balance (0..20). */
+    virtual void setGameChatBalance(int balance) = 0;
+
+    /*! In-call audio mix: 0=combine, 1=lower 2.4 GHz, 2=mute 2.4 GHz when BT call active.
+     *  Feature: \c "audio_in_call_audio_mix" */
+    virtual int getInCallAudioMix() = 0;
+    /*! Sets the in-call audio mix mode (0..2). */
+    virtual void setInCallAudioMix(int mode) = 0;
+
+    /*! Whether mic mute/unmute audio prompts are enabled. Feature: \c "audio_prompts" */
+    virtual bool getAudioPrompts() = 0;
+    /*! Enables or disables mic mute/unmute audio prompts. */
+    virtual void setAudioPrompts(bool enabled) = 0;
+
+    /*! ANC mode + level. Returned as {mode, level}: mode 0=off / 1=ANC /
+     *  2=ambient, level 1..4 (only meaningful in ANC mode).
+     *  Feature: \c "audio_anc" */
+    virtual QPair<int, int> getAnc() = 0;
+    /*! Sets ANC mode (0/1/2) and level (1..4). */
+    virtual void setAnc(int mode, int level) = 0;
 };
 
 namespace openrazer {
@@ -339,6 +385,22 @@ public:
     void setHeadphoneEq(QVector<int> bands) override;
     bool getThxSpatialAudio() override;
     void setThxSpatialAudio(bool enabled) override;
+    int getSidetone() override;
+    void setSidetone(int level) override;
+    QVector<int> getMicEq() override;
+    void setMicEq(QVector<int> bands) override;
+    int getMicEqPreset() override;
+    void setMicEqPreset(int preset) override;
+    int getAudioFunctionButton() override;
+    void setAudioFunctionButton(int mode) override;
+    int getGameChatBalance() override;
+    void setGameChatBalance(int balance) override;
+    int getInCallAudioMix() override;
+    void setInCallAudioMix(int mode) override;
+    bool getAudioPrompts() override;
+    void setAudioPrompts(bool enabled) override;
+    QPair<int, int> getAnc() override;
+    void setAnc(int mode, int level) override;
 
 private:
     DevicePrivate *d;
@@ -399,6 +461,22 @@ public:
     void setHeadphoneEq(QVector<int> bands) override;
     bool getThxSpatialAudio() override;
     void setThxSpatialAudio(bool enabled) override;
+    int getSidetone() override;
+    void setSidetone(int level) override;
+    QVector<int> getMicEq() override;
+    void setMicEq(QVector<int> bands) override;
+    int getMicEqPreset() override;
+    void setMicEqPreset(int preset) override;
+    int getAudioFunctionButton() override;
+    void setAudioFunctionButton(int mode) override;
+    int getGameChatBalance() override;
+    void setGameChatBalance(int balance) override;
+    int getInCallAudioMix() override;
+    void setInCallAudioMix(int mode) override;
+    bool getAudioPrompts() override;
+    void setAudioPrompts(bool enabled) override;
+    QPair<int, int> getAnc() override;
+    void setAnc(int mode, int level) override;
 
 private:
     DevicePrivate *d;
